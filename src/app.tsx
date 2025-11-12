@@ -7,6 +7,8 @@ import Dashboard from "@/pages/dashboard";
 import Home from "@/pages/home";
 import SignIn from "@/pages/sign-in";
 import SignUp from "@/pages/sign-up";
+import ApartmentsPage from "@/pages/apartments";
+import AdminApartmentsPage from "@/pages/admin-apartments";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 export function App() {
@@ -14,10 +16,11 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/apartments" element={<ApartmentsPage />} />
 
         {/* Authentication routes */}
-        <Route path="/signin" element={<SignIn />} />
-        <Route path="/signup" element={<SignUp />} />
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/sign-up" element={<SignUp />} />
 
         {/* Billing routes */}
         <Route
@@ -54,6 +57,16 @@ export function App() {
             <RequireAdmin>
               <Dashboard />
             </RequireAdmin>
+          }
+        />
+        
+        {/* Admin Apartments Management */}
+        <Route
+          path="/admin/apartments"
+          element={
+            <RequireAuth>
+              <AdminApartmentsPage />
+            </RequireAuth>
           }
         />
       </Routes>

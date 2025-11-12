@@ -1,3 +1,3 @@
 import { websiteConfig } from "../website.config";
 
-export const siteConfig = websiteConfig.site;
+export const siteConfig = websiteConfig;

@@ -8,11 +8,11 @@ export interface SiteConfig {
   ogImage: string;
   twitterHandle: string;
 
-  // Contact and legal
   contact: {
     email: string;
     company: string;
     address: string;
+    phone?: string;
   };
 
   legal: {

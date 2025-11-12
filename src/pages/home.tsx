@@ -1,5 +1,12 @@
-import HomeTempLoader from "@/components/HomeTempLoader";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
-  return <HomeTempLoader />;
+  const navigate = useNavigate();
+  
+  useEffect(() => {
+    navigate("/apartments");
+  }, [navigate]);
+  
+  return null;
 }
